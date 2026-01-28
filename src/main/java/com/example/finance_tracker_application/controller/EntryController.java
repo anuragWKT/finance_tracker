@@ -4,7 +4,9 @@ import com.example.finance_tracker_application.entity.Entry;
 import com.example.finance_tracker_application.service.EntryService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-
+import com.example.finance_tracker_application.dto.SummaryResponse;
+import com.example.finance_tracker_application.entity.EntryType;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -44,4 +46,28 @@ public class EntryController {
     public void deleteEntry(@PathVariable Long id) {
         entryService.deleteEntry(id);
     }
+
+    @GetMapping("/summary")
+    public SummaryResponse getSummary() {
+        return entryService.getSummary();
+    }
+
+    @GetMapping("/type/{type}")
+    public List<Entry> getEntriesByType(@PathVariable EntryType type) {
+        return entryService.getEntriesByType(type);
+    }
+
+    @GetMapping("/category/{category}")
+    public List<Entry> getEntriesByCategory(@PathVariable String category) {
+        return entryService.getEntriesByCategory(category);
+    }
+
+    @GetMapping("/date-range")
+    public List<Entry> getEntriesByDateRange(
+            @RequestParam LocalDate startDate,
+            @RequestParam LocalDate endDate) {
+
+        return entryService.getEntriesByDateRange(startDate, endDate);
+    }
+
 }

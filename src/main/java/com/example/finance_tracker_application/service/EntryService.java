@@ -1,9 +1,11 @@
 package com.example.finance_tracker_application.service;
-
+import com.example.finance_tracker_application.dto.SummaryResponse;
 import com.example.finance_tracker_application.entity.Entry;
 import com.example.finance_tracker_application.repository.EntryRepository;
 import org.springframework.stereotype.Service;
-
+import com.example.finance_tracker_application.entity.EntryType;
+import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -44,4 +46,24 @@ public class EntryService {
         Entry existing = getEntryById(id);
         entryRepository.delete(existing);
     }
+
+    public SummaryResponse getSummary() {
+        BigDecimal totalIncome = entryRepository.getTotalIncome();
+        BigDecimal totalExpense = entryRepository.getTotalExpense();
+
+        return new SummaryResponse(totalIncome, totalExpense);
+    }
+
+    public List<Entry> getEntriesByType(EntryType type) {
+        return entryRepository.findByType(type);
+    }
+
+    public List<Entry> getEntriesByCategory(String category) {
+        return entryRepository.findByCategory(category);
+    }
+
+    public List<Entry> getEntriesByDateRange(LocalDate startDate, LocalDate endDate) {
+        return entryRepository.findByDateBetween(startDate, endDate);
+    }
+
 }
