@@ -1,0 +1,47 @@
+package com.example.finance_tracker_application.service;
+
+import com.example.finance_tracker_application.entity.Entry;
+import com.example.finance_tracker_application.repository.EntryRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class EntryService {
+
+    private final EntryRepository entryRepository;
+
+    public EntryService(EntryRepository entryRepository) {
+        this.entryRepository = entryRepository;
+    }
+
+    public Entry createEntry(Entry entry) {
+        return entryRepository.save(entry);
+    }
+
+    public List<Entry> getAllEntries() {
+        return entryRepository.findAll();
+    }
+
+    public Entry getEntryById(Long id) {
+        return entryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Entry not found with id: " + id));
+    }
+
+    public Entry updateEntry(Long id, Entry updatedEntry) {
+        Entry existing = getEntryById(id);
+
+        existing.setAmount(updatedEntry.getAmount());
+        existing.setType(updatedEntry.getType());
+        existing.setCategory(updatedEntry.getCategory());
+        existing.setDate(updatedEntry.getDate());
+        existing.setDescription(updatedEntry.getDescription());
+
+        return entryRepository.save(existing);
+    }
+
+    public void deleteEntry(Long id) {
+        Entry existing = getEntryById(id);
+        entryRepository.delete(existing);
+    }
+}
