@@ -1,6 +1,7 @@
 package com.example.finance_tracker_application.service;
 import com.example.finance_tracker_application.dto.SummaryResponse;
 import com.example.finance_tracker_application.entity.Entry;
+import com.example.finance_tracker_application.exception.EntryNotFoundException;
 import com.example.finance_tracker_application.repository.EntryRepository;
 import org.springframework.stereotype.Service;
 import com.example.finance_tracker_application.entity.EntryType;
@@ -27,7 +28,7 @@ public class EntryService {
 
     public Entry getEntryById(Long id) {
         return entryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Entry not found with id: " + id));
+                .orElseThrow(() -> new EntryNotFoundException(id));
     }
 
     public Entry updateEntry(Long id, Entry updatedEntry) {
