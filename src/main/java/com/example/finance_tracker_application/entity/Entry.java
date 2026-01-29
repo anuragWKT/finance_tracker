@@ -21,12 +21,12 @@ public class Entry {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull
-    @Positive
+   // @NotNull
+    //@Positive
     @Column(nullable = false)
     private BigDecimal amount;
 
-    @NotNull
+  //  @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EntryType type;
@@ -35,7 +35,7 @@ public class Entry {
     @Column(nullable = false)
     private String category;
 
-    @NotNull
+   // @NotNull
     @Column(nullable = false)
     private LocalDate date;
 
